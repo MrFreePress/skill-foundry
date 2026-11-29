@@ -17,6 +17,24 @@
       "has_references": true,
       "has_scripts": false,
       "sha256": "8e0fd8933cf37322799791aadac3ff3bb17b0be0c31e611d3b85386d4e46131f"
+    },
+    {
+      "name": "community-skill-quality-assurance",
+      "description": "Review, sanitize, test, and improve reusable agent skills before public registry contribution or adoption. Use for new skills, revisions, duplicate detection, portability checks, source verification, regression testing, and publication decisions.",
+      "version": "1.0.0",
+      "tags": [
+        "quality-assurance",
+        "privacy",
+        "security",
+        "skills",
+        "community",
+        "testing"
+      ],
+      "path": "skills/community-skill-quality-assurance",
+      "lines": 74,
+      "has_references": true,
+      "has_scripts": false,
+      "sha256": "f6d9a4edb44bbf500f3ae4f80e2b2057058f1d032d9368a18bbab1bbac8a5770"
     }
   ]
 }
