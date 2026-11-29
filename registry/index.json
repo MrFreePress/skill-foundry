@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "skills": [
+    {
+      "name": "brand-app-icon-design",
+      "description": "End-to-end 5-phase brand logo and cross-platform iOS/Android app icon design workflow (Creative Brief, Multi-Concept Matrix, Automated Mask & Scale Stress Testing, Apple HIG & Android Adaptive Export, and Brand Verification).",
+      "version": "1.0.0",
+      "tags": [
+        "design",
+        "branding",
+        "ios",
+        "android",
+        "app-icon"
+      ],
+      "path": "skills/brand-app-icon-design",
+      "lines": 62,
+      "has_references": true,
+      "has_scripts": false,
+      "sha256": "8e0fd8933cf37322799791aadac3ff3bb17b0be0c31e611d3b85386d4e46131f"
+    }
+  ]
+}

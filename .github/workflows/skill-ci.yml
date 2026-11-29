@@ -1,0 +1,40 @@
+name: Skill Foundry CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  validate-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run unit & integration tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Validate plugin meta-skills
+        run: |
+          for skill in plugin/skills/*; do
+            if [ -d "$skill" ]; then
+              python3 plugin/scripts/validate_skill.py "$skill" --strict-community
+            fi
+          done
+
+      - name: Validate all community registry skills
+        run: |
+          for skill in registry/skills/*; do
+            if [ -d "$skill" ]; then
+              python3 plugin/scripts/validate_skill.py "$skill" --strict-community
+            fi
+          done
+
+      - name: Verify registry/index.json freshness
+        run: python3 plugin/scripts/foundry.py build-index registry --check
