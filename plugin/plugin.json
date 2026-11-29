@@ -1,18 +1,18 @@
 {
   "name": "skill-foundry",
   "displayName": "Skill Foundry",
-  "version": "1.0.0",
-  "description": "Research-first, self-evolving skill engine and opt-in community registry for Antigravity: discovers missing skills, distills primary-source workflows, validates safety, and shares vetted improvements via PRs.",
+  "version": "1.1.0",
+  "description": "Research-first, self-evolving skill engine and opt-in community registry for Antigravity and cross-harness coding agents: discovers missing skills, distills primary-source workflows, validates safety, and shares vetted improvements via PRs.",
   "author": {
     "name": "VAMFI",
     "url": "https://github.com/VAMFI"
   },
-  "homepage": "https://github.com/VAMFI/skill-foundry",
+  "homepage": "https://vamfi.org/skill-foundry/",
   "repository": "https://github.com/VAMFI/skill-foundry",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
-    "Search local and community skills before starting a complex workflow",
-    "Acquire and distill a new skill from official primary-source documentation",
-    "Audit skill telemetry and contribute a vetted improvement upstream"
+    "Run /skill-foundry before starting this multi-step job to search, install, or distill the specialized skills needed",
+    "Run /evolve-skill on a learned skill after observing a stale command or missed edge case",
+    "Run /audit-skills to review telemetry friction and share vetted skills via /contribute-skill"
   ]
 }

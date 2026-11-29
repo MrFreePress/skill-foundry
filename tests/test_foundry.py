@@ -196,6 +196,14 @@ class TestFoundryCLI(unittest.TestCase):
         self.assertEqual(foundry.main(["commit", "../escape", "--kind", "fix", "--summary", "x"]), 1)
         self.assertEqual(foundry.main(["contribute", "../escape", "--dry-run", "--confirm"]), 1)
 
+    def test_installer_syntax_and_help(self) -> None:
+        repo_root = Path(__file__).resolve().parents[1]
+        install_sh = repo_root / "install.sh"
+        subprocess.run(["bash", "-n", str(install_sh)], check=True, capture_output=True)
+        res = subprocess.run([str(install_sh), "--help"], check=True, text=True, capture_output=True)
+        self.assertIn("--harness", res.stdout)
+        self.assertIn("--append-instructions", res.stdout)
+
 
 if __name__ == "__main__":
     unittest.main()

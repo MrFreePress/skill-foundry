@@ -110,6 +110,17 @@ class TestValidateSkill(unittest.TestCase):
             self.assertFalse(res.ok)
             self.assertTrue(any("symlink" in e.lower() for e in res.errors))
 
+    def test_all_bundled_plugin_and_registry_skills_pass_strict(self) -> None:
+        repo_root = Path(__file__).resolve().parents[1]
+        skill_dirs = sorted(
+            [p for p in (repo_root / "plugin" / "skills").iterdir() if p.is_dir()]
+            + [p for p in (repo_root / "registry" / "skills").iterdir() if p.is_dir()]
+        )
+        self.assertGreaterEqual(len(skill_dirs), 6)
+        for sdir in skill_dirs:
+            res = validate_skill_path(sdir, strict_community=True)
+            self.assertTrue(res.ok, f"{sdir}: {res.errors}")
+
     def test_private_ip_flagged_in_strict_community(self) -> None:
         lan = VALID_SKILL + "\nConnect to http://192.168.1.55:8080\n"
         self.assertTrue(validate_skill_content(lan, expected_name="sample-skill", strict_community=False).ok)
